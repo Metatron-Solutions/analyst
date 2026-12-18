@@ -1,5 +1,14 @@
 // [id, name, texture, price, length, lace, [[colour, image]]]
 const P = [
+ ['burgundy-body','Burgundy Highlight Body Wave','Wavy',250,'','',[['Burgundy','burgundy-body-wave']]],
+ ['ash-blonde-body','Ash Blonde Body Wave','Wavy',250,'','',[['Ash Blonde','ash-blonde-body-wave']]],
+ ['chocolate-copper','Chocolate Copper Highlights','Wavy',250,'','',[['Chocolate Copper','chocolate-copper-highlight']]],
+ ['ombre-ash','Ombre Ash Blonde Layers','Wavy',250,'','',[['Ombre Ash Blonde','ombre-ash-blonde']]],
+ ['honey-layers','Honey Blonde Layers','Wavy',250,'','',[['Honey Blonde','honey-blonde-layers']]],
+ ['sleek-bob','Sleek Bob','Bob',250,'','',[['Natural Black','sleek-bob']]],
+ ['honey-ombre','Honey Ombre Body Wave','Wavy',250,'','',[['Honey Ombre','honey-ombre']]],
+ ['chocolate-layers','Chocolate Layered Waves','Wavy',250,'','',[['Chocolate Brown','chocolate-layers']]],
+ ['ash-ombre-waves','Ash Ombre Waves','Wavy',250,'','',[['Ash Ombre','ash-ombre-waves']]],
  ['pixie-cut','Pixie Cut','Pixie',191,'8 inch','HD Lace',[['Natural Black','pixie-black'],['Gold','pixie-gold'],['Auburn Copper','pixie-auburn']]],
  ['body-wave','Body Wave','Wavy',283,'20 inch','5x5 Closure',[['Burgundy','body-burgundy'],['Natural Black','body-black']]],
  ['loose-deep','Loose Deep Waves','Wavy',349,'34 inch','HD Lace',[['Black','loose-deep']]],
@@ -7,16 +16,11 @@ const P = [
  ['bone-straight','Bone Straight','Straight',139,'16 inch','',[['Natural Black','bone-straight']]],
  ['water-wave','Water Wave','Wavy',129,'','HD Lace',[['Natural Black','water-black'],['Burgundy','water-burgundy']]],
  ['straight-bob','Straight Bob','Bob',120,'','Transparent Lace',[['Copper Orange','straight-bob'],['Auburn Brown','straight-bob'],['Dark Chocolate Brown','straight-bob'],['Natural Black','straight-bob']]],
- ['curly-bob','Curly Bob','Bob',245,'14 inch','4x4 Closure',[['Black','curly-bob-black'],['Burgundy','curly-bob-burgundy']]],
  ['deep-wave','Deep Wave','Wavy',314,'','13x4 Lace Front',[['Natural Black','deep-wave']]],
  ['pixie-curls','Pixie Curls','Curly',222,'12 inch','Transparent Lace',[['Espresso','curls-a'],['Natural Black','curls-b']]],
- ['deep-curly','Deep Curly','Curly',337,'24 inch','5x5 Closure',[['Pink','deep-curly']]],
- ['afro-kinky','Afro Kinky','Curly',150,'30 inch','13x4 Lace Front',[['Blonde','afro-kinky']]],
- ['layered-straight','Layered Straight','Straight',245,'20 inch','HD Lace',[['Natural Black','layered-straight']]],
- ['layered-body','Layered Body Wave','Wavy',339,'20 inch','Transparent Lace',[['Natural Black','layered-body']]]
 ].map(([id,name,family,price,length,lace,colors]) => ({id,name,family,price,length,lace,colors}));
 
-const SWATCH = {'Natural Black':'#1c1714','Black':'#0b0908','Gold':'#c98f45','Auburn Copper':'#8c3b22','Auburn Brown':'#6d3326','Burgundy':'#6b1f2c','Copper Orange':'#d0621d','Dark Chocolate Brown':'#3b2418','Espresso':'#2c1b12','Pink':'#d98ca6','Blonde':'#dcc08a'};
+const SWATCH = {'Natural Black':'#1c1714','Black':'#0b0908','Gold':'#c98f45','Auburn Copper':'#8c3b22','Auburn Brown':'#6d3326','Burgundy':'#6b1f2c','Copper Orange':'#d0621d','Dark Chocolate Brown':'#3b2418','Espresso':'#2c1b12','Pink':'#d98ca6','Blonde':'#dcc08a','Ash Blonde':'#c9bda6','Chocolate Copper':'#6a3a22','Ombre Ash Blonde':'#b4a78d','Honey Blonde':'#c9964a','Honey Ombre':'#a9763f','Chocolate Brown':'#4a2c20','Ash Ombre':'#b9ab8f'};
 const $ = s => document.querySelector(s);
 const byId = id => P.find(p => p.id === id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
