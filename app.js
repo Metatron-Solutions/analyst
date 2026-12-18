@@ -53,7 +53,7 @@ function render() {
 }
 
 const total = () => bag.reduce((s, i) => s + byId(i.id).price * i.qty, 0);
-const summary = () => 'Hi Noir Strands, I would like a price for:\n' +
+const summary = () => 'Hi CrowneWigs, I would like a price for:\n' +
   bag.map(i => `- ${i.qty} x ${byId(i.id).name}, ${i.color} ($${byId(i.id).price} listed)`).join('\n') +
   `\nListed total: $${total()}`;
 
@@ -69,7 +69,8 @@ function update() {
     : !bag.length ? '<p>Your bag is empty.</p>'
     : bag.map((i, n) => { const p = byId(i.id), c = p.colors.find(c => c[0] === i.color) || p.colors[0]; return row(p, c[1], `${i.color} · ${i.qty} × $${p.price}`, 'remove', n, 'Remove'); }).join('') +
       `<p class="total"><span>Listed total</span><span>$${total()}</span></p>
-       <button type="button" class="btn" data-act="copy">Copy summary for TikTok</button>`;
+       <button type="button" class="btn" data-act="copy">Copy summary for TikTok</button>
+       <button type="button" class="clear" data-act="clear">Clear bag</button>`;
 }
 
 $('#grid').addEventListener('click', e => {
@@ -88,6 +89,7 @@ $('#grid').addEventListener('click', e => {
 $('#drawerBody').addEventListener('click', async e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   if (b.dataset.act === 'remove') bag.splice(Number(b.dataset.i), 1);
+  if (b.dataset.act === 'clear') { if (!confirm('Remove everything from your bag?')) return; bag = []; }
   if (b.dataset.act === 'unsave') saved.splice(Number(b.dataset.i), 1);
   if (b.dataset.act === 'copy') {
     try { await navigator.clipboard.writeText(summary()); b.textContent = 'Copied'; }
